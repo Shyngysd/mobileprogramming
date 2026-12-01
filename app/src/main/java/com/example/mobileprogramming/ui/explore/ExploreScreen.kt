@@ -14,8 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.mobileprogramming.R
 import com.example.mobileprogramming.data.repository.DemoQueueServices
 import com.example.mobileprogramming.ui.components.QueueTopBar
 import com.example.mobileprogramming.ui.components.ServiceCard
@@ -31,7 +33,12 @@ fun ExploreScreen(
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { QueueTopBar(title = "Explore places", onBackClick = onBackClick) }
+        topBar = {
+            QueueTopBar(
+                title = stringResource(R.string.explore_title),
+                onBackClick = onBackClick
+            )
+        }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -46,19 +53,19 @@ fun ExploreScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Sort by:",
+                        text = stringResource(R.string.explore_sort_by),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     FilterChip(
                         selected = uiState.sortMode == ExploreSortMode.QUEUE_SIZE,
                         onClick = { onSortChange(ExploreSortMode.QUEUE_SIZE) },
-                        label = { Text("Queue size") }
+                        label = { Text(stringResource(R.string.explore_sort_queue)) }
                     )
                     FilterChip(
                         selected = uiState.sortMode == ExploreSortMode.WAIT_TIME,
                         onClick = { onSortChange(ExploreSortMode.WAIT_TIME) },
-                        label = { Text("Wait time") }
+                        label = { Text(stringResource(R.string.explore_sort_wait)) }
                     )
                 }
             }

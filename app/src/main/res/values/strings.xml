@@ -42,6 +42,10 @@
     <string name="details_view_ticket">View my ticket #%1$d</string>
     <string name="details_join_queue">Join queue</string>
     <string name="details_closed_now">Closed now</string>
+    <string name="explore_title">Explore places</string>
+    <string name="explore_sort_by">Sort by:</string>
+    <string name="explore_sort_queue">Queue size</string>
+    <string name="explore_sort_wait">Wait time</string>
     <plurals name="service_people_waiting">
         <item quantity="one">%1$d person waiting</item>
         <item quantity="other">%1$d people waiting</item>
