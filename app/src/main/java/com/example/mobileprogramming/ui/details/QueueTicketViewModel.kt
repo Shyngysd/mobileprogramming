@@ -12,9 +12,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
+import com.example.mobileprogramming.work.QueueWorkScheduler
 class QueueTicketViewModel(
-    private val repository: TicketRepository
+    private val repository: TicketRepository,
+    private val workScheduler: QueueWorkScheduler
 ) : ViewModel() {
 
     val tickets: StateFlow<List<Ticket>> = repository.getAllTicketsStream()
@@ -48,6 +49,7 @@ class QueueTicketViewModel(
                     peopleAhead = service.peopleInQueue
                 )
                 val newId = repository.insertTicket(ticket)
+                workScheduler.start()
                 onJoined(newId)
             } finally {
                 isJoining = false
@@ -57,7 +59,11 @@ class QueueTicketViewModel(
 
     companion object {
         val Factory = viewModelFactory {
-            initializer { QueueTicketViewModel(AppContainer.ticketRepository) }
-        }
+            initializer {
+                QueueTicketViewModel(
+                    AppContainer.ticketRepository,
+                    AppContainer.queueWorkScheduler
+                )
+            }        }
     }
 }

@@ -16,7 +16,7 @@ import com.example.mobileprogramming.data.repository.OfflineTicketRepository
 import com.example.mobileprogramming.data.repository.ServiceRepository
 import com.example.mobileprogramming.data.repository.TicketRepository
 import com.example.mobileprogramming.data.repository.UserPreferencesRepository
-
+import com.example.mobileprogramming.work.QueueWorkScheduler
 object AppContainer {
     val serviceRepository: ServiceRepository = NetworkServiceRepository(PlacesApi.retrofitService)
 
@@ -26,6 +26,8 @@ object AppContainer {
     lateinit var userPreferencesRepository: UserPreferencesRepository
         private set
 
+    lateinit var queueWorkScheduler: QueueWorkScheduler
+        private set
     fun init(context: Context) {
         if (!::ticketRepository.isInitialized) {
             val database = QueueDatabase.getDatabase(context.applicationContext)
@@ -33,6 +35,9 @@ object AppContainer {
         }
         if (!::userPreferencesRepository.isInitialized) {
             userPreferencesRepository = DataStorePreferencesRepository(context.applicationContext.dataStore)
+        }
+        if (!::queueWorkScheduler.isInitialized) {
+            queueWorkScheduler = QueueWorkScheduler(context.applicationContext)
         }
     }
 

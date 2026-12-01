@@ -70,8 +70,11 @@ fun TicketCard(
                 ) {
                     Text(text = ticket.serviceName, style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = if (ticket.isServed) "Served" else "People ahead: ${ticket.peopleAhead}",
-                        style = MaterialTheme.typography.bodyMedium,
+                        text = when {
+                            ticket.isServed -> "Served"
+                            ticket.peopleAhead == 0 -> "It's your turn!"
+                            else -> "People ahead: ${ticket.peopleAhead}"
+                        },                        style = MaterialTheme.typography.bodyMedium,
                         color = if (ticket.isServed) {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         } else {

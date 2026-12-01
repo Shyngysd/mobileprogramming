@@ -26,4 +26,8 @@ interface TicketDao {
 
     @Query("SELECT MAX(number) FROM tickets")
     suspend fun getLastNumber(): Int?
+
+    @Query("SELECT * FROM tickets WHERE isServed = 0")
+    suspend fun getWaitingTickets(): List<Ticket>
+
 }
