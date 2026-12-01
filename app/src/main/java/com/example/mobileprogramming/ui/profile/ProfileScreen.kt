@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -26,12 +28,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.mobileprogramming.R
 import com.example.mobileprogramming.data.model.UserProfile
-import com.example.mobileprogramming.ui.components.InfoRow
 import com.example.mobileprogramming.ui.components.QueueTopBar
 import com.example.mobileprogramming.ui.components.StatCard
 import com.example.mobileprogramming.ui.theme.MobileprogrammingTheme
@@ -44,11 +46,14 @@ fun ProfileRoute(
     val profile by viewModel.profile.collectAsStateWithLifecycle()
     val activeTickets by viewModel.activeTicketsCount.collectAsStateWithLifecycle()
     val isDarkTheme by viewModel.isDarkTheme.collectAsStateWithLifecycle()
+
     ProfileScreen(
         profile = profile,
         activeTicketsCount = activeTickets,
         isDarkTheme = isDarkTheme,
         onNameChange = viewModel::updateName,
+        onPhoneChange = viewModel::updatePhone,
+        onEmailChange = viewModel::updateEmail,
         onDarkThemeChange = viewModel::setDarkTheme,
         onBackClick = onBackClick
     )
@@ -60,6 +65,8 @@ fun ProfileScreen(
     activeTicketsCount: Int,
     isDarkTheme: Boolean,
     onNameChange: (String) -> Unit,
+    onPhoneChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
     onDarkThemeChange: (Boolean) -> Unit,
     onBackClick: () -> Unit
 ) {
@@ -92,6 +99,7 @@ fun ProfileScreen(
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             }
+
             Text(
                 text = profile.name.ifBlank { stringResource(R.string.profile_your_name) },
                 style = MaterialTheme.typography.headlineSmall
@@ -105,15 +113,29 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    InfoRow(icon = Icons.Filled.Phone, text = profile.phone)
-                    InfoRow(icon = Icons.Filled.Email, text = profile.email)
-                }
-            }
+            OutlinedTextField(
+                value = profile.phone,
+                onValueChange = onPhoneChange,
+                label = { Text(stringResource(R.string.profile_phone)) },
+                leadingIcon = {
+                    Icon(Icons.Filled.Phone, contentDescription = null)
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = profile.email,
+                onValueChange = onEmailChange,
+                label = { Text(stringResource(R.string.profile_email)) },
+                leadingIcon = {
+                    Icon(Icons.Filled.Email, contentDescription = null)
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                modifier = Modifier.fillMaxWidth()
+            )
 
             StatCard(
                 value = activeTicketsCount.toString(),
@@ -162,6 +184,8 @@ private fun ProfileScreenPreview() {
             activeTicketsCount = 2,
             isDarkTheme = false,
             onNameChange = {},
+            onPhoneChange = {},
+            onEmailChange = {},
             onDarkThemeChange = {},
             onBackClick = {}
         )
