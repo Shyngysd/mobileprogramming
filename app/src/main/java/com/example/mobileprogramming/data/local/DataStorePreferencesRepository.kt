@@ -23,6 +23,8 @@ class DataStorePreferencesRepository(
         val IS_DARK_THEME = booleanPreferencesKey("is_dark_theme")
         val SORT_MODE = stringPreferencesKey("sort_mode")
         val USER_NAME = stringPreferencesKey("user_name")
+        val USER_PHONE = stringPreferencesKey("user_phone")
+        val USER_EMAIL = stringPreferencesKey("user_email")
     }
 
     private val preferences: Flow<Preferences> = dataStore.data
@@ -33,6 +35,8 @@ class DataStorePreferencesRepository(
     override val isDarkTheme: Flow<Boolean> = preferences.map { it[IS_DARK_THEME] ?: false }
     override val sortMode: Flow<String> = preferences.map { it[SORT_MODE] ?: "QUEUE_SIZE" }
     override val userName: Flow<String> = preferences.map { it[USER_NAME] ?: "Guest" }
+    override val userPhone: Flow<String> = preferences.map { it[USER_PHONE] ?: "+7 700 000 00 00" }
+    override val userEmail: Flow<String> = preferences.map { it[USER_EMAIL] ?: "guest@example.com" }
 
     override suspend fun saveDarkTheme(isDarkTheme: Boolean) {
         dataStore.edit { it[IS_DARK_THEME] = isDarkTheme }
@@ -44,5 +48,17 @@ class DataStorePreferencesRepository(
 
     override suspend fun saveUserName(name: String) {
         dataStore.edit { it[USER_NAME] = name }
+    }
+
+    override suspend fun saveUserPhone(phone: String) {
+        dataStore.edit { it[USER_PHONE] = phone }
+    }
+
+    override suspend fun saveUserEmail(email: String) {
+        dataStore.edit { it[USER_EMAIL] = email }
+    }
+
+    override suspend fun clearAll() {
+        dataStore.edit { it.clear() }
     }
 }

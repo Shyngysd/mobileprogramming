@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.mobileprogramming.R
 import com.example.mobileprogramming.data.model.QueueService
 import com.example.mobileprogramming.data.model.Ticket
 import com.example.mobileprogramming.data.model.estimateWaitMinutes
@@ -51,13 +52,18 @@ fun ServiceDetailsScreen(
     onViewTicketClick: (Int) -> Unit
 ) {
     Scaffold(
-        topBar = { QueueTopBar(title = service?.name ?: "Place", onBackClick = onBackClick) }
+        topBar = {
+            QueueTopBar(
+                title = service?.name ?: stringResource(R.string.details_place),
+                onBackClick = onBackClick
+            )
+        }
     ) { innerPadding ->
         if (service == null) {
             EmptyState(
                 icon = Icons.Filled.Info,
-                title = "Place not found",
-                message = "Go back and choose another place.",
+                title = stringResource(R.string.details_not_found),
+                message = stringResource(R.string.details_not_found_message),
                 modifier = Modifier.padding(innerPadding)
             )
         } else {
@@ -108,12 +114,12 @@ fun ServiceDetailsScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     StatCard(
                         value = service.peopleInQueue.toString(),
-                        label = "people in queue",
+                        label = stringResource(R.string.details_people_in_queue),
                         modifier = Modifier.weight(1f)
                     )
                     StatCard(
                         value = estimateWaitMinutes(service)?.toString() ?: "—",
-                        label = "minutes to wait",
+                        label = stringResource(R.string.minutes_to_wait),
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -122,7 +128,7 @@ fun ServiceDetailsScreen(
 
                 if (waitingTicket != null) {
                     Text(
-                        text = "You are already in this queue.",
+                        text = stringResource(R.string.details_already_in_queue),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -130,7 +136,7 @@ fun ServiceDetailsScreen(
                         onClick = { onViewTicketClick(waitingTicket.id) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("View my ticket #${waitingTicket.number}")
+                        Text(stringResource(R.string.details_view_ticket, waitingTicket.number))
                     }
                 } else {
                     Button(
@@ -138,7 +144,12 @@ fun ServiceDetailsScreen(
                         enabled = service.isOpen,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(if (service.isOpen) "Join queue" else "Closed now")
+                        Text(
+                            stringResource(
+                                if (service.isOpen) R.string.details_join_queue
+                                else R.string.details_closed_now
+                            )
+                        )
                     }
                 }
             }

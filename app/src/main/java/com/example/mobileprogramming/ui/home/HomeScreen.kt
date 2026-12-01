@@ -101,7 +101,10 @@ fun HomeScreen(
                                 }
                             }
                             IconButton(onClick = onProfileClick) {
-                                Icon(Icons.Filled.Person, contentDescription = "Profile")
+                                Icon(
+                                    Icons.Filled.Person,
+                                    contentDescription = stringResource(R.string.profile_title)
+                                )
                             }
                         }
                     )
@@ -110,7 +113,9 @@ fun HomeScreen(
                         onQueryChange = onSearchQueryChange,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                            .windowInsetsPadding(
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                            )
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     )
                 }
@@ -138,7 +143,7 @@ fun HomeScreen(
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "Places nearby",
+                        text = stringResource(R.string.home_places_nearby),
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f)
                     )
@@ -240,24 +245,24 @@ private fun HomeHeader(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Skip the line", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.home_header_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = "See how busy a place is and take a ticket before you go.",
+                text = stringResource(R.string.home_header_message),
                 style = MaterialTheme.typography.bodyMedium
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 QuickAction(
                     icon = Icons.Filled.Search,
-                    label = "Explore",
+                    label = stringResource(R.string.home_explore),
                     onClick = onExploreClick,
                     modifier = Modifier.weight(1f)
                 )
                 QuickAction(
                     icon = Icons.AutoMirrored.Filled.List,
                     label = if (waitingTicketsCount > 0) {
-                        "My tickets ($waitingTicketsCount)"
+                        stringResource(R.string.home_my_tickets_count, waitingTicketsCount)
                     } else {
-                        "My tickets"
+                        stringResource(R.string.home_my_tickets)
                     },
                     onClick = onTicketsClick,
                     modifier = Modifier.weight(1f)
@@ -366,7 +371,10 @@ private fun ServiceSearchField(
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.home_clear_search))
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = stringResource(R.string.home_clear_search)
+                    )
                 }
             }
         }

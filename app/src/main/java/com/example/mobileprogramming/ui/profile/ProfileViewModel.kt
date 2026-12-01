@@ -22,13 +22,13 @@ class ProfileViewModel(
     ticketRepository: TicketRepository,
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
-    private val _profile = MutableStateFlow(
-        UserProfile(
-            name = "Guest",
-            phone = "+7 700 000 00 00",
-            email = "guest@example.com"
-        )
+    private val defaultProfile = UserProfile(
+        name = "Guest",
+        phone = "+7 700 000 00 00",
+        email = "guest@example.com"
     )
+
+    private val _profile = MutableStateFlow(defaultProfile)
     val profile: StateFlow<UserProfile> = _profile.asStateFlow()
 
     val activeTicketsCount: StateFlow<Int> = ticketRepository.getAllTicketsStream()
@@ -49,7 +49,11 @@ class ProfileViewModel(
     init {
         viewModelScope.launch {
             val savedName = preferencesRepository.userName.first()
-            _profile.update { current -> current.copy(name = savedName) }
+            val savedPhone = preferencesRepository.userPhone.first()
+            val savedEmail = preferencesRepository.userEmail.first()
+            _profile.update { current ->
+                current.copy(name = savedName, phone = savedPhone, email = savedEmail)
+            }
         }
     }
 
@@ -60,9 +64,30 @@ class ProfileViewModel(
         }
     }
 
+    fun updatePhone(newPhone: String) {
+        _profile.update { current -> current.copy(phone = newPhone) }
+        viewModelScope.launch {
+            preferencesRepository.saveUserPhone(newPhone)
+        }
+    }
+
+    fun updateEmail(newEmail: String) {
+        _profile.update { current -> current.copy(email = newEmail) }
+        viewModelScope.launch {
+            preferencesRepository.saveUserEmail(newEmail)
+        }
+    }
+
     fun setDarkTheme(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepository.saveDarkTheme(enabled)
+        }
+    }
+
+    fun resetSettings() {
+        _profile.value = defaultProfile
+        viewModelScope.launch {
+            preferencesRepository.clearAll()
         }
     }
 

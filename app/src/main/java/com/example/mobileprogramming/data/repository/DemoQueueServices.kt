@@ -6,7 +6,7 @@ import com.example.mobileprogramming.data.model.ServiceCategory
 object DemoQueueServices {
     val services: List<QueueService> = listOf(
         QueueService(
-            id = "city-clinic",
+            id = "city-cclinic",
             name = "City Clinic",
             description = "Doctor appointments, tests and medical certificates.",
             location = "Central Street 12, Demo City",
