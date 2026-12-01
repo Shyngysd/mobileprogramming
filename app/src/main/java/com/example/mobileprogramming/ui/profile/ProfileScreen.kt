@@ -25,9 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.mobileprogramming.R
 import com.example.mobileprogramming.data.model.UserProfile
 import com.example.mobileprogramming.ui.components.InfoRow
 import com.example.mobileprogramming.ui.components.QueueTopBar
@@ -62,7 +64,12 @@ fun ProfileScreen(
     onBackClick: () -> Unit
 ) {
     Scaffold(
-        topBar = { QueueTopBar(title = "Profile", onBackClick = onBackClick) }
+        topBar = {
+            QueueTopBar(
+                title = stringResource(R.string.profile_title),
+                onBackClick = onBackClick
+            )
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -86,14 +93,14 @@ fun ProfileScreen(
                 )
             }
             Text(
-                text = profile.name.ifBlank { "Your name" },
+                text = profile.name.ifBlank { stringResource(R.string.profile_your_name) },
                 style = MaterialTheme.typography.headlineSmall
             )
 
             OutlinedTextField(
                 value = profile.name,
                 onValueChange = onNameChange,
-                label = { Text("Name") },
+                label = { Text(stringResource(R.string.profile_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -110,7 +117,7 @@ fun ProfileScreen(
 
             StatCard(
                 value = activeTicketsCount.toString(),
-                label = "active tickets",
+                label = stringResource(R.string.profile_active_tickets),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -122,9 +129,12 @@ fun ProfileScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Dark theme", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Saved on this device",
+                            stringResource(R.string.profile_dark_theme),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.profile_saved_on_device),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
