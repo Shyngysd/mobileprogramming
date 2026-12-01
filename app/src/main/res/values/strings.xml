@@ -22,12 +22,22 @@
     <string name="home_reset_filters">Reset filters</string>
     <string name="service_open">Open</string>
     <string name="service_closed">Closed</string>
-
+    <string name="ticket_title">Your ticket</string>
+    <string name="ticket_not_found">Ticket not found</string>
+    <string name="ticket_not_found_message">It may have been cancelled.</string>
+    <string name="ticket_your_number">Your number</string>
+    <string name="ticket_number">#%1$d</string>
+    <string name="ticket_served">Served</string>
+    <string name="ticket_waiting">Waiting in queue</string>
+    <string name="ticket_people_ahead">people ahead</string>
+    <string name="minutes_to_wait">minutes to wait</string>
+    <string name="ticket_taken">Taken: %1$s</string>
+    <string name="ticket_i_was_served">I was served</string>
+    <string name="ticket_all_my_tickets">All my tickets</string>
     <plurals name="service_people_waiting">
         <item quantity="one">%1$d person waiting</item>
         <item quantity="other">%1$d people waiting</item>
     </plurals>
-
     <plurals name="service_estimated_wait">
         <item quantity="one">Estimated wait: %1$d minute</item>
         <item quantity="other">Estimated wait: %1$d minutes</item>
