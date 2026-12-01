@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -55,6 +56,7 @@ fun ProfileRoute(
         onPhoneChange = viewModel::updatePhone,
         onEmailChange = viewModel::updateEmail,
         onDarkThemeChange = viewModel::setDarkTheme,
+        onResetClick = viewModel::resetSettings,
         onBackClick = onBackClick
     )
 }
@@ -68,6 +70,7 @@ fun ProfileScreen(
     onPhoneChange: (String) -> Unit,
     onEmailChange: (String) -> Unit,
     onDarkThemeChange: (Boolean) -> Unit,
+    onResetClick: () -> Unit,
     onBackClick: () -> Unit
 ) {
     Scaffold(
@@ -167,6 +170,13 @@ fun ProfileScreen(
                     )
                 }
             }
+
+            OutlinedButton(
+                onClick = onResetClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.profile_reset))
+            }
         }
     }
 }
@@ -187,6 +197,7 @@ private fun ProfileScreenPreview() {
             onPhoneChange = {},
             onEmailChange = {},
             onDarkThemeChange = {},
+            onResetClick = {},
             onBackClick = {}
         )
     }

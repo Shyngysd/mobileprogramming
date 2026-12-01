@@ -22,13 +22,13 @@ class ProfileViewModel(
     ticketRepository: TicketRepository,
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
-    private val _profile = MutableStateFlow(
-        UserProfile(
-            name = "Guest",
-            phone = "+7 700 000 00 00",
-            email = "guest@example.com"
-        )
+    private val defaultProfile = UserProfile(
+        name = "Guest",
+        phone = "+7 700 000 00 00",
+        email = "guest@example.com"
     )
+
+    private val _profile = MutableStateFlow(defaultProfile)
     val profile: StateFlow<UserProfile> = _profile.asStateFlow()
 
     val activeTicketsCount: StateFlow<Int> = ticketRepository.getAllTicketsStream()
@@ -81,6 +81,13 @@ class ProfileViewModel(
     fun setDarkTheme(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepository.saveDarkTheme(enabled)
+        }
+    }
+
+    fun resetSettings() {
+        _profile.value = defaultProfile
+        viewModelScope.launch {
+            preferencesRepository.clearAll()
         }
     }
 

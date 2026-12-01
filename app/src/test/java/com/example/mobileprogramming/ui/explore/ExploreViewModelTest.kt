@@ -97,5 +97,13 @@ class ExploreViewModelTest {
         override suspend fun saveUserEmail(email: String) {
             userEmail.value = email
         }
+
+        override suspend fun clearAll() {
+            isDarkTheme.value = false
+            sortMode.value = "QUEUE_SIZE"
+            userName.value = "Guest"
+            userPhone.value = "+7 700 000 00 00"
+            userEmail.value = "guest@example.com"
+        }
     }
 }

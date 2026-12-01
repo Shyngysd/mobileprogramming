@@ -57,4 +57,8 @@ class DataStorePreferencesRepository(
     override suspend fun saveUserEmail(email: String) {
         dataStore.edit { it[USER_EMAIL] = email }
     }
+
+    override suspend fun clearAll() {
+        dataStore.edit { it.clear() }
+    }
 }

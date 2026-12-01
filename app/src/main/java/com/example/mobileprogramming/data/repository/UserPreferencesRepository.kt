@@ -14,4 +14,5 @@ interface UserPreferencesRepository {
     suspend fun saveUserName(name: String)
     suspend fun saveUserPhone(phone: String)
     suspend fun saveUserEmail(email: String)
+    suspend fun clearAll()
 }
