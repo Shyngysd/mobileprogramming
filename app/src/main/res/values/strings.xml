@@ -34,6 +34,14 @@
     <string name="ticket_taken">Taken: %1$s</string>
     <string name="ticket_i_was_served">I was served</string>
     <string name="ticket_all_my_tickets">All my tickets</string>
+    <string name="details_place">Place</string>
+    <string name="details_not_found">Place not found</string>
+    <string name="details_not_found_message">Go back and choose another place.</string>
+    <string name="details_people_in_queue">people in queue</string>
+    <string name="details_already_in_queue">You are already in this queue.</string>
+    <string name="details_view_ticket">View my ticket #%1$d</string>
+    <string name="details_join_queue">Join queue</string>
+    <string name="details_closed_now">Closed now</string>
     <plurals name="service_people_waiting">
         <item quantity="one">%1$d person waiting</item>
         <item quantity="other">%1$d people waiting</item>
