@@ -91,7 +91,7 @@ fun ServiceCard(
                 )
                 if (waitMinutes != null) {
                     Text(
-                        text = "~$waitMinutes min",
+                        text = stringResource(R.string.service_wait_short, waitMinutes),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

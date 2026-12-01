@@ -58,6 +58,8 @@
     <string name="home_explore">Explore</string>
     <string name="home_my_tickets">My tickets</string>
     <string name="home_my_tickets_count">My tickets (%1$d)</string>
+    <string name="service_wait_short">~%1$d min</string>
+    <string name="back">Back</string>
     <plurals name="service_people_waiting">
         <item quantity="one">%1$d person waiting</item>
         <item quantity="other">%1$d people waiting</item>
