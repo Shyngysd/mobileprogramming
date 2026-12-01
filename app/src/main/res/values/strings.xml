@@ -52,6 +52,12 @@
     <string name="profile_active_tickets">active tickets</string>
     <string name="profile_dark_theme">Dark theme</string>
     <string name="profile_saved_on_device">Saved on this device</string>
+    <string name="home_places_nearby">Places nearby</string>
+    <string name="home_header_title">Skip the line</string>
+    <string name="home_header_message">See how busy a place is and take a ticket before you go.</string>
+    <string name="home_explore">Explore</string>
+    <string name="home_my_tickets">My tickets</string>
+    <string name="home_my_tickets_count">My tickets (%1$d)</string>
     <plurals name="service_people_waiting">
         <item quantity="one">%1$d person waiting</item>
         <item quantity="other">%1$d people waiting</item>
