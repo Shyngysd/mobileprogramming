@@ -13,4 +13,6 @@ interface TicketRepository {
     suspend fun deleteTicket(ticket: Ticket)
 
     suspend fun getNextNumber(): Int
+
+    suspend fun getWaitingTickets(): List<Ticket>
 }

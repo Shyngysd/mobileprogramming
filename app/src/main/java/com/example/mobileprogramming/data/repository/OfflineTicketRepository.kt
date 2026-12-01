@@ -15,4 +15,6 @@ class OfflineTicketRepository(private val ticketDao: TicketDao) : TicketReposito
     override suspend fun deleteTicket(ticket: Ticket) = ticketDao.delete(ticket)
 
     override suspend fun getNextNumber(): Int = (ticketDao.getLastNumber() ?: 0) + 1
+
+    override suspend fun getWaitingTickets(): List<Ticket> = ticketDao.getWaitingTickets()
 }
