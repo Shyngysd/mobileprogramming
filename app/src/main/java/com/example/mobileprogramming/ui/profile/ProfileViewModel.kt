@@ -49,7 +49,11 @@ class ProfileViewModel(
     init {
         viewModelScope.launch {
             val savedName = preferencesRepository.userName.first()
-            _profile.update { current -> current.copy(name = savedName) }
+            val savedPhone = preferencesRepository.userPhone.first()
+            val savedEmail = preferencesRepository.userEmail.first()
+            _profile.update { current ->
+                current.copy(name = savedName, phone = savedPhone, email = savedEmail)
+            }
         }
     }
 
@@ -57,6 +61,20 @@ class ProfileViewModel(
         _profile.update { current -> current.copy(name = newName) }
         viewModelScope.launch {
             preferencesRepository.saveUserName(newName)
+        }
+    }
+
+    fun updatePhone(newPhone: String) {
+        _profile.update { current -> current.copy(phone = newPhone) }
+        viewModelScope.launch {
+            preferencesRepository.saveUserPhone(newPhone)
+        }
+    }
+
+    fun updateEmail(newEmail: String) {
+        _profile.update { current -> current.copy(email = newEmail) }
+        viewModelScope.launch {
+            preferencesRepository.saveUserEmail(newEmail)
         }
     }
 
