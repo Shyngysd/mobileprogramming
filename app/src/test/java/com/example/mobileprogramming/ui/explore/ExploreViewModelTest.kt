@@ -75,6 +75,8 @@ class ExploreViewModelTest {
         override val isDarkTheme = MutableStateFlow(false)
         override val sortMode = MutableStateFlow("QUEUE_SIZE")
         override val userName = MutableStateFlow("Guest")
+        override val userPhone = MutableStateFlow("+7 700 000 00 00")
+        override val userEmail = MutableStateFlow("guest@example.com")
 
         override suspend fun saveDarkTheme(isDarkTheme: Boolean) {
             this.isDarkTheme.value = isDarkTheme
@@ -86,6 +88,14 @@ class ExploreViewModelTest {
 
         override suspend fun saveUserName(name: String) {
             userName.value = name
+        }
+
+        override suspend fun saveUserPhone(phone: String) {
+            userPhone.value = phone
+        }
+
+        override suspend fun saveUserEmail(email: String) {
+            userEmail.value = email
         }
     }
 }
