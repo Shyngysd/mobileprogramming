@@ -41,6 +41,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         AppContainer.init(applicationContext)
+        AppContainer.queueWorkScheduler.start()
 
         setContent {
             val isDarkTheme by profileViewModel.isDarkTheme.collectAsStateWithLifecycle()
