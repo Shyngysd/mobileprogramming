@@ -5,13 +5,21 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mobileprogramming.AppContainer
+import com.example.mobileprogramming.data.file.ticketsToCsv
 import com.example.mobileprogramming.data.model.Ticket
 import com.example.mobileprogramming.data.repository.TicketRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.io.OutputStream
 
 data class MyTicketsUiState(
     val waiting: List<Ticket> = emptyList(),
@@ -37,6 +45,28 @@ class MyTicketsViewModel(
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue = MyTicketsUiState()
         )
+
+    private val _message = MutableStateFlow<String?>(null)
+    val message: StateFlow<String?> = _message.asStateFlow()
+
+    fun exportTickets(outputStream: OutputStream?) {
+        viewModelScope.launch {
+            try {
+                val tickets = repository.getAllTicketsStream().first()
+                withContext(Dispatchers.IO) {
+                    outputStream?.use { it.write(ticketsToCsv(tickets).toByteArray()) }
+                        ?: throw IOException("No file")
+                }
+                _message.value = "Exported ${tickets.size} tickets"
+            } catch (exception: IOException) {
+                _message.value = "Could not export tickets"
+            }
+        }
+    }
+
+    fun messageShown() {
+        _message.value = null
+    }
 
     fun markServed(ticket: Ticket) {
         viewModelScope.launch {
