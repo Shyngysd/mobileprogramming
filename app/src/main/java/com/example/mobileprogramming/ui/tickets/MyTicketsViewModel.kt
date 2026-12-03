@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mobileprogramming.AppContainer
+import com.example.mobileprogramming.data.file.csvToTickets
 import com.example.mobileprogramming.data.file.ticketsToCsv
 import com.example.mobileprogramming.data.model.Ticket
 import com.example.mobileprogramming.data.repository.TicketRepository
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.io.InputStream
 import java.io.OutputStream
 
 data class MyTicketsUiState(
@@ -60,6 +62,24 @@ class MyTicketsViewModel(
                 _message.value = "Exported ${tickets.size} tickets"
             } catch (exception: IOException) {
                 _message.value = "Could not export tickets"
+            }
+        }
+    }
+
+    fun importTickets(inputStream: InputStream?) {
+        viewModelScope.launch {
+            try {
+                val text = withContext(Dispatchers.IO) {
+                    inputStream?.use { it.bufferedReader().readText() }
+                        ?: throw IOException("No file")
+                }
+                val tickets = csvToTickets(text)
+                tickets.forEach { ticket ->
+                    repository.insertTicket(ticket.copy(id = 0, number = repository.getNextNumber()))
+                }
+                _message.value = "Imported ${tickets.size} tickets"
+            } catch (exception: IOException) {
+                _message.value = "Could not import tickets"
             }
         }
     }
