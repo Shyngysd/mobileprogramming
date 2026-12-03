@@ -12,7 +12,7 @@ The app loads real places near Almaty from OpenStreetMap, shows how many people 
 
 | Home | Place details | My tickets |
 |:---:|:---:|:---:|
-| <img src="screenshots/home.png" width="240"> | <img src="screenshots/details.png" width="240"> | <img src="screenshots/my_tickets.png" width="240"> |
+| <img src="home.png" width="240"> | <img src="details.png" width="240"> | <img src="my_tickets.png" width="240"> |
 
 ## Main features
 
