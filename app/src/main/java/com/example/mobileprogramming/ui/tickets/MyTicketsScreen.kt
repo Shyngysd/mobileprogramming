@@ -56,11 +56,19 @@ fun MyTicketsRoute(
             viewModel.exportTickets(context.contentResolver.openOutputStream(uri))
         }
     }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            viewModel.importTickets(context.contentResolver.openInputStream(uri))
+        }
+    }
     MyTicketsScreen(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onBackClick = onBackClick,
         onExportClick = { exportLauncher.launch("tickets.csv") },
+        onImportClick = { importLauncher.launch(arrayOf("text/*")) },
         onTicketClick = onTicketClick,
         onServedClick = viewModel::markServed,
         onDeleteClick = viewModel::deleteTicket
@@ -73,6 +81,7 @@ fun MyTicketsScreen(
     snackbarHostState: SnackbarHostState,
     onBackClick: () -> Unit,
     onExportClick: () -> Unit,
+    onImportClick: () -> Unit,
     onTicketClick: (Int) -> Unit,
     onServedClick: (Ticket) -> Unit,
     onDeleteClick: (Ticket) -> Unit
@@ -84,6 +93,9 @@ fun MyTicketsScreen(
                 title = "My tickets",
                 onBackClick = onBackClick,
                 actions = {
+                    TextButton(onClick = onImportClick) {
+                        Text("Import")
+                    }
                     TextButton(onClick = onExportClick, enabled = !uiState.isEmpty) {
                         Text("Export")
                     }
@@ -159,6 +171,7 @@ private fun MyTicketsScreenPreview() {
             snackbarHostState = remember { SnackbarHostState() },
             onBackClick = {},
             onExportClick = {},
+            onImportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}
@@ -175,6 +188,7 @@ private fun MyTicketsScreenEmptyPreview() {
             snackbarHostState = remember { SnackbarHostState() },
             onBackClick = {},
             onExportClick = {},
+            onImportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}
