@@ -1,5 +1,7 @@
 package com.example.mobileprogramming.ui.tickets
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,9 +13,11 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,9 +34,18 @@ fun MyTicketsRoute(
     onTicketClick: (Int) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            viewModel.exportTickets(context.contentResolver.openOutputStream(uri))
+        }
+    }
     MyTicketsScreen(
         uiState = uiState,
         onBackClick = onBackClick,
+        onExportClick = { exportLauncher.launch("tickets.csv") },
         onTicketClick = onTicketClick,
         onServedClick = viewModel::markServed,
         onDeleteClick = viewModel::deleteTicket
@@ -43,12 +56,23 @@ fun MyTicketsRoute(
 fun MyTicketsScreen(
     uiState: MyTicketsUiState,
     onBackClick: () -> Unit,
+    onExportClick: () -> Unit,
     onTicketClick: (Int) -> Unit,
     onServedClick: (Ticket) -> Unit,
     onDeleteClick: (Ticket) -> Unit
 ) {
     Scaffold(
-        topBar = { QueueTopBar(title = "My tickets", onBackClick = onBackClick) }
+        topBar = {
+            QueueTopBar(
+                title = "My tickets",
+                onBackClick = onBackClick,
+                actions = {
+                    TextButton(onClick = onExportClick, enabled = !uiState.isEmpty) {
+                        Text("Export")
+                    }
+                }
+            )
+        }
     ) { innerPadding ->
         if (uiState.isEmpty) {
             EmptyState(
@@ -116,6 +140,7 @@ private fun MyTicketsScreenPreview() {
                 )
             ),
             onBackClick = {},
+            onExportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}
@@ -130,6 +155,7 @@ private fun MyTicketsScreenEmptyPreview() {
         MyTicketsScreen(
             uiState = MyTicketsUiState(),
             onBackClick = {},
+            onExportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}
