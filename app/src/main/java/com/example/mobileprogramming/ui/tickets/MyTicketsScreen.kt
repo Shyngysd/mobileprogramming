@@ -1,5 +1,7 @@
 package com.example.mobileprogramming.ui.tickets
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,10 +12,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -30,9 +38,37 @@ fun MyTicketsRoute(
     onTicketClick: (Int) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
+
+    LaunchedEffect(message) {
+        message?.let {
+            snackbarHostState.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            viewModel.exportTickets(context.contentResolver.openOutputStream(uri))
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            viewModel.importTickets(context.contentResolver.openInputStream(uri))
+        }
+    }
     MyTicketsScreen(
         uiState = uiState,
+        snackbarHostState = snackbarHostState,
         onBackClick = onBackClick,
+        onExportClick = { exportLauncher.launch("tickets.csv") },
+        onImportClick = { importLauncher.launch(arrayOf("text/*")) },
         onTicketClick = onTicketClick,
         onServedClick = viewModel::markServed,
         onDeleteClick = viewModel::deleteTicket
@@ -42,13 +78,30 @@ fun MyTicketsRoute(
 @Composable
 fun MyTicketsScreen(
     uiState: MyTicketsUiState,
+    snackbarHostState: SnackbarHostState,
     onBackClick: () -> Unit,
+    onExportClick: () -> Unit,
+    onImportClick: () -> Unit,
     onTicketClick: (Int) -> Unit,
     onServedClick: (Ticket) -> Unit,
     onDeleteClick: (Ticket) -> Unit
 ) {
     Scaffold(
-        topBar = { QueueTopBar(title = "My tickets", onBackClick = onBackClick) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            QueueTopBar(
+                title = "My tickets",
+                onBackClick = onBackClick,
+                actions = {
+                    TextButton(onClick = onImportClick) {
+                        Text("Import")
+                    }
+                    TextButton(onClick = onExportClick, enabled = !uiState.isEmpty) {
+                        Text("Export")
+                    }
+                }
+            )
+        }
     ) { innerPadding ->
         if (uiState.isEmpty) {
             EmptyState(
@@ -115,7 +168,10 @@ private fun MyTicketsScreenPreview() {
                     Ticket(id = 2, serviceId = "coffee-point", serviceName = "Coffee Point", number = 5, peopleAhead = 0, isServed = true)
                 )
             ),
+            snackbarHostState = remember { SnackbarHostState() },
             onBackClick = {},
+            onExportClick = {},
+            onImportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}
@@ -129,7 +185,10 @@ private fun MyTicketsScreenEmptyPreview() {
     MobileprogrammingTheme {
         MyTicketsScreen(
             uiState = MyTicketsUiState(),
+            snackbarHostState = remember { SnackbarHostState() },
             onBackClick = {},
+            onExportClick = {},
+            onImportClick = {},
             onTicketClick = {},
             onServedClick = {},
             onDeleteClick = {}

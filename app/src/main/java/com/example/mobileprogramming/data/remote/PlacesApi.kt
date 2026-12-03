@@ -7,7 +7,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 
-private const val BASE_URL = "https://overpass-api.de/"
+private const val BASE_URL = "https://maps.mail.ru/osm/tools/overpass/"
 
 private val json = Json { ignoreUnknownKeys = true }
 
