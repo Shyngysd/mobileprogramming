@@ -40,4 +40,28 @@ class TicketCsvTest {
     fun ticketsToCsv_emptyListHasOnlyHeader() {
         assertEquals(TICKETS_CSV_HEADER, ticketsToCsv(emptyList()))
     }
+
+    @Test
+    fun csvToTickets_readsExportedFile() {
+        val tickets = listOf(ticket, ticket.copy(serviceName = "Cafe \"Kofe\", Abay", isServed = true))
+
+        val result = csvToTickets(ticketsToCsv(tickets))
+
+        assertEquals(tickets.map { it.copy(id = 0) }, result)
+    }
+
+    @Test
+    fun csvToTickets_skipsBrokenLines() {
+        val csv = """
+            $TICKETS_CSV_HEADER
+            osm-1,Bank,1,2,false,100
+            only,three,fields
+            osm-2,Cafe,abc,2,false,100
+            osm-3,Clinic,3,0,true,300
+        """.trimIndent()
+
+        val result = csvToTickets(csv)
+
+        assertEquals(listOf("osm-1", "osm-3"), result.map { it.serviceId })
+    }
 }
